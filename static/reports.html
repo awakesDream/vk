@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Отчёты — Monitoring</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100">
+
+    <header class="border-b border-slate-800 bg-slate-900">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+
+            <div>
+                <h1 class="text-2xl font-bold">Monitoring</h1>
+                <p class="mt-1 text-sm text-slate-400">
+                    Отчёты по работе веб-сервисов
+                </p>
+            </div>
+
+            <a href="/" class="text-sm text-blue-400 hover:text-blue-300">
+                Вернуться на главную
+            </a>
+
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-6 py-8">
+
+        <div class="mb-8">
+            <h2 class="text-2xl font-semibold">
+                Отчёты мониторинга
+            </h2>
+
+            <p class="mt-2 text-sm text-slate-400">
+                Анализ доступности и времени ответа сервисов
+            </p>
+        </div>
+
+        <!-- Настройки отчёта -->
+        <section class="mb-8 rounded-xl border border-slate-800 bg-slate-900 p-5">
+
+            <h3 class="mb-5 text-lg font-semibold">
+                Параметры отчёта
+            </h3>
+
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-end">
+
+                <div>
+                    <label for="date-from" class="mb-2 block text-sm text-slate-300">
+                        Начало периода
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date-from"
+                        class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white"
+                    >
+                </div>
+
+                <div>
+                    <label for="date-to" class="mb-2 block text-sm text-slate-300">
+                        Конец периода
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date-to"
+                        class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white"
+                    >
+                </div>
+
+                <button
+                    id="generate-button"
+                    class="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-500"
+                >
+                    Сформировать отчёт
+                </button>
+
+                <button
+                    id="export-button"
+                    class="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-medium text-white hover:bg-emerald-500"
+                >
+                    Скачать CSV
+                </button>
+
+            </div>
+
+            <p id="report-message" class="mt-4 text-sm text-red-400"></p>
+
+        </section>
+
+        <!-- Общая статистика -->
+        <section class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
+                <p class="text-sm text-slate-400">Всего проверок</p>
+                <p id="total-checks" class="mt-3 text-3xl font-semibold">0</p>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
+                <p class="text-sm text-slate-400">Успешные проверки</p>
+                <p id="successful-checks" class="mt-3 text-3xl font-semibold text-emerald-400">0</p>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
+                <p class="text-sm text-slate-400">Неудачные проверки</p>
+                <p id="failed-checks" class="mt-3 text-3xl font-semibold text-red-400">0</p>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
+                <p class="text-sm text-slate-400">Общая доступность</p>
+                <p id="report-availability" class="mt-3 text-3xl font-semibold">0%</p>
+            </div>
+
+        </section>
+
+        <!-- Таблица отчёта -->
+        <section class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+
+            <div class="border-b border-slate-800 px-5 py-5">
+                <h3 class="text-lg font-semibold">
+                    Результаты по сервисам
+                </h3>
+            </div>
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-left text-sm">
+
+                    <thead class="bg-slate-800/50 text-slate-400">
+                        <tr>
+                            <th class="px-5 py-4 font-medium">Сервис</th>
+                            <th class="px-5 py-4 font-medium">Проверок</th>
+                            <th class="px-5 py-4 font-medium">Успешных</th>
+                            <th class="px-5 py-4 font-medium">Неудачных</th>
+                            <th class="px-5 py-4 font-medium">Доступность</th>
+                            <th class="px-5 py-4 font-medium">Среднее время ответа</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="report-table">
+
+                        <tr>
+                            <td colspan="6" class="px-5 py-8 text-center text-slate-400">
+                                Загрузка отчёта...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/static/js/reports.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local database
+monitoring.db
+
+# Node.js
+node_modules/
+
+# IDE
+.idea/
+
+# Environment files
+.env
